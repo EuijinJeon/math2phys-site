@@ -30,9 +30,15 @@ p .katex{white-space:nowrap}
 .formula{background:var(--wash);border-radius:10px;padding:1.8rem .5rem;font-size:1.35em;overflow:auto;text-align:center}
 math[display=block]{margin:0 auto}
 .term{text-decoration-style:dotted;text-decoration-thickness:2px}
-.term::after{content:'▾';display:inline-block;margin:0 .25em;font-size:.75em}
-.term[aria-expanded=true]::after{transform:rotate(180deg)}
+a[aria-controls]::after{content:'▾';display:inline-block;margin:0 .25em;font-size:.75em}
+a[aria-expanded=true]::after{transform:rotate(180deg)}
 .term[aria-expanded=true]{text-decoration-style:solid}
+.question{margin-top:1.5rem;scroll-margin-top:1rem}
+.question a{display:block;padding:.85rem 1rem;background:var(--wash);border-radius:10px;text-decoration:none;line-height:1.65}
+.question span{display:block;font:bold .9rem ui-monospace,monospace;margin-bottom:.4rem}
+.question a:hover{text-decoration:underline}
+#S9{border:0;margin-top:0;scroll-margin-top:8rem}
+#S9>p{white-space:pre-line}
 section{scroll-margin-top:1rem;margin-top:2rem;border-top:1px solid var(--edge);padding-top:1rem}
 #S3{container-type:inline-size}
 #S3 p .katex{font-size:min(1em,8cqi)}
@@ -97,11 +103,45 @@ section{scroll-margin-top:1rem;margin-top:2rem;border-top:1px solid var(--edge);
 <div class="meta"><div><a href="#S8">S8</a>　정의</div><a href="#S2" class="collapse">접기 ↑</a></div>
 <p>diluted even-arity Ising model에서 external field <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h_i</annotation></semantics></math></span>는 site <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>의 spin에 선형적으로 결합하는 real-valued random variable <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>의 independent copy이다.</p>
 </section>
+<div id="S2-1" class="question">
+<a href="#S9" aria-controls="S9"><span>S2-1　주석 질문</span>Hamiltonian을 구성하는 네 종류의 randomness 사이에는 어떤 관계가 있는가?</a>
+</div>
+<section id="S9" aria-label="S9 답">
+<div class="meta"><div><a href="#S9">S9</a>　mutual independence</div><a href="#S2" class="collapse">접기 ↑</a></div>
+<p>diluted even-arity Ising model에서 다음 네 종류의 random object는 mutually independent이다.
+
+• <a class="term" href="#S9-S5" aria-controls="S9-S5">interaction count</a> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">M_N</annotation></semantics></math></span>
+• <a class="term" href="#S9-S6" aria-controls="S9-S6">interaction site indices</a> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>i</mi><mrow><mi mathvariant="normal">ℓ</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub><msub><mo stretchy="false">)</mo><mrow><mi mathvariant="normal">ℓ</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">(i_{\ell,k})_{\ell,k}</annotation></semantics></math></span>
+• <a class="term" href="#S9-S7" aria-controls="S9-S7">interaction functions</a> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>θ</mi><mi>k</mi></msub><msub><mo stretchy="false">)</mo><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">(\theta_k)_k</annotation></semantics></math></span>
+• <a class="term" href="#S9-S8" aria-controls="S9-S8">external fields</a> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>h</mi><mi>i</mi></msub><msub><mo stretchy="false">)</mo><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">(h_i)_i</annotation></semantics></math></span></p>
+<section id="S9-S5" aria-label="S5 정의">
+<div class="meta"><div><a href="#S9-S5">S5</a>　정의</div><a href="#S9" class="collapse">접기 ↑</a></div>
+<p>diluted even-arity Ising model에서 interaction count <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">M_N</annotation></semantics></math></span>은 전체 interaction의 개수로, interaction density <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha&gt;0</annotation></semantics></math></span>에 대해 다음 Poisson distribution을 따른다.</p>
+<div class="formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>N</mi></msub><mo>∼</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">(</mo><mi>α</mi><mi>N</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">M_N\sim\mathrm{Poisson}(\alpha N).</annotation></semantics></math></span></div>
+
+</section>
+<section id="S9-S6" aria-label="S6 정의">
+<div class="meta"><div><a href="#S9-S6">S6</a>　정의</div><a href="#S9" class="collapse">접기 ↑</a></div>
+<p>diluted even-arity Ising model에서 interaction site index <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mrow><mi mathvariant="normal">ℓ</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">i_{\ell,k}</annotation></semantics></math></span>는 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>번째 interaction의 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℓ</mi></mrow><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span>번째 입력으로 사용될 spin의 site를 지정하며, 모든 index는 서로 독립적으로 uniform distribution에서 복원추출된다.</p>
+<div class="formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>i</mi><mrow><mi mathvariant="normal">ℓ</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub><mo>∼</mo><mrow><mi mathvariant="normal">U</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow><mo stretchy="false">(</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mi>N</mi><mo stretchy="false">}</mo><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">i_{\ell,k}\sim\mathrm{Uniform}(\{1,\ldots,N\}).</annotation></semantics></math></span></div>
+
+</section>
+<section id="S9-S7" aria-label="S7 정의">
+<div class="meta"><div><a href="#S9-S7">S7</a>　정의</div><a href="#S9" class="collapse">접기 ↑</a></div>
+<p>diluted even-arity Ising model에서 interaction function <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\theta_k</annotation></semantics></math></span>는 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>개의 spin을 입력받아 실숫값을 반환하는 random function <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span>의 independent copy이다.</p>
+<div class="formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>θ</mi><mo>:</mo><mo stretchy="false">{</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><msup><mo stretchy="false">}</mo><mi>p</mi></msup><mo>→</mo><mi mathvariant="normal">ℝ</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\theta:\{-1,1\}^p\rightarrow\mathbb R.</annotation></semantics></math></span></div>
+
+</section>
+<section id="S9-S8" aria-label="S8 정의">
+<div class="meta"><div><a href="#S9-S8">S8</a>　정의</div><a href="#S9" class="collapse">접기 ↑</a></div>
+<p>diluted even-arity Ising model에서 external field <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h_i</annotation></semantics></math></span>는 site <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>의 spin에 선형적으로 결합하는 real-valued random variable <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>의 independent copy이다.</p>
+</section>
+</section>
 </section>
 </article>
 </main>
 <script>
-const terms=[...document.querySelectorAll('.term')]
+const terms=[...document.querySelectorAll('a[aria-controls]')]
 const target=term=>document.getElementById(term.getAttribute('aria-controls'))
 function expand(term,open){
   target(term).hidden=!open
@@ -110,7 +150,7 @@ function expand(term,open){
 function showPath(){
   const selected=document.getElementById(location.hash.slice(1))
   for(const term of terms)expand(term,target(term).contains(selected))
-  if(selected?.matches('section'))selected.scrollIntoView({block:'start'})
+  if(selected?.matches('section,.question'))selected.scrollIntoView({block:'start'})
 }
 showPath()
 window.addEventListener('hashchange',showPath)
