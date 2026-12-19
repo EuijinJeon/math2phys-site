@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mézard–Parisi formula · 이해노트</title>
+<style>
+:root{color-scheme:light dark;--ink:#1e302d;--paper:#fbfaf6;--edge:#d4dcd6;--green:#186454;--wash:#ebf2ec}
+@media(prefers-color-scheme:dark){:root{--ink:#e6eee9;--paper:#141c1a;--edge:#344640;--green:#94d6be;--wash:#1e302b}}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 clamp(20px,5vw,48px) 3rem;max-width:52rem;color:var(--ink);background:var(--paper);font-family:system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header,nav,.meta{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+header{padding:1.3rem 0;justify-content:space-between;border-bottom:1px solid var(--edge)}
+strong{font-size:1.05rem;letter-spacing:-.03em}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+header a{font-size:.93rem;padding:.5rem 0}
+strong,header a{display:inline-flex;align-items:center;gap:.5rem}
+h1{font:500 clamp(2rem,6vw,3rem)/1.16 Georgia,serif;letter-spacing:-.035em;margin:clamp(2rem,7vw,4rem) 0 1.9rem;text-wrap:balance}
+.meta{justify-content:space-between;font-size:.9rem;color:var(--green)}
+.meta a{font:bold 1rem ui-monospace,monospace;text-decoration:none}
+nav[hidden]{display:none}nav{gap:0}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--edge);min-height:44px;min-width:44px;cursor:pointer}
+button:first-child{border-radius:8px 0 0 8px}button:last-child{border-radius:0 8px 8px 0;border-left:0}
+button[aria-pressed=true]{background:var(--wash);font-weight:650}
+button:hover{outline:1px solid var(--green)}
+p{line-height:1.95;margin:1rem 0 1.6rem}
+article{font-size:clamp(1.08rem,2.5vw,1.22rem)}
+article.large{font-size:1.45rem}
+p .katex{white-space:nowrap}
+.formula{background:var(--wash);border-radius:10px;padding:1.8rem .5rem;font-size:1.35em;overflow:auto;text-align:center}
+math[display=block]{margin:0 auto}
+@media print{nav{display:none}}
+</style>
+</head>
+<body>
+<header><strong><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M11 8h6m-6 4h5"/></svg>이해노트</strong>
+<a href="https://euijinjeon.github.io/math2phys-site/mezard-parisi-diluted/reader/#S0078">논문 원문 보기 <span aria-hidden="true">↗</span></a></header>
+<main>
+<h1 lang="en">Mézard–Parisi formula</h1>
+<article id="S1">
+<div class="meta"><div><a href="#S1">S1</a>　첫 요약</div>
+<nav aria-label="글자 크기" hidden><button type="button" aria-pressed="true" aria-label="기본 글자 크기">가</button><button type="button" aria-pressed="false" aria-label="큰 글자 크기">가+</button></nav></div>
+<p>diluted even-arity Ising model에서 interaction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span>와 external field <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>가 hypotheses를 만족하면, pressure <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">F_N</annotation></semantics></math></span>의 thermodynamic limit이 존재하며, 모든 finite hierarchy depth <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>에 대한 variational value <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Φ</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\Phi_r</annotation></semantics></math></span>의 infimum과 같다.</p>
+<div class="formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>N</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><msub><mi>F</mi><mi>N</mi></msub><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>r</mi><mo>≥</mo><mn>0</mn></mrow></munder><msub><mi mathvariant="normal">Φ</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\lim_{N\to\infty}F_N=\inf_{r\geq 0}\Phi_r</annotation></semantics></math></span></div>
+</article>
+</main>
+<script>
+const controls=document.querySelector('nav')
+controls.hidden=false
+const buttons=controls.querySelectorAll('button')
+buttons.forEach((button,i)=>button.onclick=()=>{
+  document.getElementById('S1').classList.toggle('large',i===1)
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+})
+</script>
+</body>
+</html>
