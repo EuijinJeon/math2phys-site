@@ -37,8 +37,11 @@ a[aria-expanded=true]::after{transform:rotate(180deg)}
 .question a{display:block;padding:.85rem 1rem;background:var(--wash);border-radius:10px;text-decoration:none;line-height:1.65}
 .question span{display:block;font:bold .9rem ui-monospace,monospace;margin-bottom:.4rem}
 .question a:hover{text-decoration:underline}
-[data-sentence="S9"]{border:0;margin-top:0;scroll-margin-top:8rem}
-[data-sentence="S9"]>p,[data-sentence="S12"]>p,[data-sentence="S15"]>p{white-space:pre-line}
+.answer{border:0;margin-top:0;scroll-margin-top:8rem}
+article p{white-space:pre-line}
+.question p{margin:0;line-height:1.65;padding:.85rem 1rem .4rem}
+.question .answer-link{background:none;padding:.35rem 1rem;border-radius:0}
+.question:has(.answer-link){background:var(--wash);border-radius:10px;padding-bottom:.5rem}
 .formula+.formula{margin-top:.65rem}
 #glossary{margin-top:2rem;border-top:1px solid var(--edge);scroll-margin-top:1rem}
 #glossary summary{padding:1rem 0;color:var(--green);font-weight:600;cursor:pointer}
@@ -46,8 +49,8 @@ a[aria-expanded=true]::after{transform:rotate(180deg)}
 #glossary a:is(:target,:hover,:focus-visible){background:var(--wash)}
 #glossary span{color:var(--ink)}
 section{scroll-margin-top:1rem;margin-top:2rem;border-top:1px solid var(--edge);padding-top:1rem}
-[data-sentence="S3"]{container-type:inline-size}
-[data-sentence="S3"] p .katex{font-size:min(1em,8cqi)}
+section{container-type:inline-size}
+section p .katex{font-size:min(1em,8cqi)}
 section .formula{font-size:1em;container-type:inline-size}
 .stacked{display:none}
 @container(max-width:28em){
@@ -112,7 +115,7 @@ section .formula{font-size:1em;container-type:inline-size}
 <div id="S2-1" class="question">
 <a href="#S9" aria-controls="S9"><span>S2-1　주석 질문</span>Hamiltonian을 구성하는 네 종류의 randomness 사이에는 어떤 관계가 있는가?</a>
 </div>
-<section id="S9" data-sentence="S9" aria-label="S9 답">
+<section id="S9" data-sentence="S9" class="answer" aria-label="S9 답">
 <div class="meta"><div><a href="#S9">S9</a>　mutual independence</div><a href="#S2" class="collapse">접기 ↑</a></div>
 <p>diluted even-arity Ising model에서 다음 네 종류의 random object는 mutually independent이다.
 
@@ -279,7 +282,7 @@ section .formula{font-size:1em;container-type:inline-size}
 <div id="S14-S2-S2-1" class="question">
 <a href="#S14-S2-S9" aria-controls="S14-S2-S9"><span>S2-1　주석 질문</span>Hamiltonian을 구성하는 네 종류의 randomness 사이에는 어떤 관계가 있는가?</a>
 </div>
-<section id="S14-S2-S9" data-sentence="S9" aria-label="S9 답">
+<section id="S14-S2-S9" data-sentence="S9" class="answer" aria-label="S9 답">
 <div class="meta"><div><a href="#S14-S2-S9">S9</a>　mutual independence</div><a href="#S14-S2" class="collapse">접기 ↑</a></div>
 <p>diluted even-arity Ising model에서 다음 네 종류의 random object는 mutually independent이다.
 
@@ -347,7 +350,7 @@ section .formula{font-size:1em;container-type:inline-size}
 <div id="S15-1" class="question">
 <a href="#S15-S9" aria-controls="S15-S9"><span>S15-1　주석 질문</span>Hamiltonian을 구성하는 네 종류의 randomness 사이에는 어떤 관계가 있는가?</a>
 </div>
-<section id="S15-S9" data-sentence="S9" aria-label="S9 답">
+<section id="S15-S9" data-sentence="S9" class="answer" aria-label="S9 답">
 <div class="meta"><div><a href="#S15-S9">S9</a>　mutual independence</div><a href="#S15" class="collapse">접기 ↑</a></div>
 <p>diluted even-arity Ising model에서 다음 네 종류의 random object는 mutually independent이다.
 
@@ -475,7 +478,7 @@ const controls=document.querySelector('nav')
 controls.hidden=false
 const buttons=controls.querySelectorAll('button')
 buttons.forEach((button,i)=>button.onclick=()=>{
-  document.getElementById('S1').classList.toggle('large',i===1)
+  document.querySelector('article').classList.toggle('large',i===1)
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
 })
 </script>
