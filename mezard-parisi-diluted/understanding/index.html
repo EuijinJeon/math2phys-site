@@ -39,6 +39,11 @@ a[aria-expanded=true]::after{transform:rotate(180deg)}
 .question a:hover{text-decoration:underline}
 #S9{border:0;margin-top:0;scroll-margin-top:8rem}
 #S9>p{white-space:pre-line}
+#glossary{margin-top:2rem;border-top:1px solid var(--edge);scroll-margin-top:1rem}
+#glossary summary{padding:1rem 0;color:var(--green);font-weight:600;cursor:pointer}
+#glossary a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.85rem;padding:.7rem .3rem;border-top:1px solid var(--edge);text-decoration:none;min-height:44px}
+#glossary a:is(:target,:hover,:focus-visible){background:var(--wash)}
+#glossary span{color:var(--ink)}
 section{scroll-margin-top:1rem;margin-top:2rem;border-top:1px solid var(--edge);padding-top:1rem}
 #S3{container-type:inline-size}
 #S3 p .katex{font-size:min(1em,8cqi)}
@@ -139,6 +144,17 @@ section{scroll-margin-top:1rem;margin-top:2rem;border-top:1px solid var(--edge);
 </section>
 </section>
 </article>
+<details id="glossary">
+<summary>용어집 · 8</summary>
+<a id="T1" href="#S2"><code>T1</code><span>diluted even-arity Ising model</span><code>→ S2</code></a>
+<a id="T2" href="#S3"><code>T2</code><span>Ising spin</span><code>→ S3</code></a>
+<a id="T3" href="#S4"><code>T3</code><span>interaction arity</span><code>→ S4</code></a>
+<a id="T4" href="#S5"><code>T4</code><span>interaction count</span><code>→ S5</code></a>
+<a id="T5" href="#S6"><code>T5</code><span>interaction site index</span><code>→ S6</code></a>
+<a id="T6" href="#S7"><code>T6</code><span>interaction function</span><code>→ S7</code></a>
+<a id="T7" href="#S8"><code>T7</code><span>external field</span><code>→ S8</code></a>
+<a id="T8" href="#S5"><code>T8</code><span>interaction density</span><code>→ S5</code></a>
+</details>
 </main>
 <script>
 const terms=[...document.querySelectorAll('a[aria-controls]')]
@@ -147,11 +163,20 @@ function expand(term,open){
   target(term).hidden=!open
   term.setAttribute('aria-expanded',String(open))
 }
+const glossary=document.getElementById('glossary')
 function showPath(){
   const selected=document.getElementById(location.hash.slice(1))
   for(const term of terms)expand(term,target(term).contains(selected))
+  if(glossary.contains(selected)){
+    glossary.open=true
+    selected.scrollIntoView({block:'start'})
+  }
   if(selected?.matches('section,.question'))selected.scrollIntoView({block:'start'})
 }
+glossary.addEventListener('click',event=>{
+  const link=event.target.closest('a')
+  if(link && link.hash===location.hash)showPath()
+})
 showPath()
 window.addEventListener('hashchange',showPath)
 for(const term of terms){
