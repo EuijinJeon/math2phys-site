@@ -29,6 +29,17 @@ article.large{font-size:1.45rem}
 p .katex{white-space:nowrap}
 .formula{background:var(--wash);border-radius:10px;padding:1.8rem .5rem;font-size:1.35em;overflow:auto;text-align:center}
 math[display=block]{margin:0 auto}
+.term{text-decoration-style:dotted;text-decoration-thickness:2px}
+.term::after{content:'▾';display:inline-block;margin:0 .25em;font-size:.75em}
+.term[aria-expanded=true]::after{transform:rotate(180deg)}
+.term[aria-expanded=true]{text-decoration-style:solid}
+#S2{scroll-margin-top:1rem;margin-top:2rem;border-top:1px solid var(--edge);padding-top:1rem}
+#S2 .formula{font-size:1em;container-type:inline-size}
+.stacked{display:none}
+@container(max-width:28em){
+  .full{display:none}
+  .stacked{display:grid;gap:.6em;font-size:min(1em,6cqi)}
+}
 @media print{nav{display:none}}
 </style>
 </head>
@@ -40,11 +51,45 @@ math[display=block]{margin:0 auto}
 <article id="S1">
 <div class="meta"><div><a href="#S1">S1</a>　첫 요약</div>
 <nav aria-label="글자 크기" hidden><button type="button" aria-pressed="true" aria-label="기본 글자 크기">가</button><button type="button" aria-pressed="false" aria-label="큰 글자 크기">가+</button></nav></div>
-<p>diluted even-arity Ising model에서 interaction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span>와 external field <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>가 hypotheses를 만족하면, pressure <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">F_N</annotation></semantics></math></span>의 thermodynamic limit이 존재하며, 모든 finite hierarchy depth <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>에 대한 variational value <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Φ</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\Phi_r</annotation></semantics></math></span>의 infimum과 같다.</p>
+<p><a class="term" href="#S2" aria-controls="S2">diluted even-arity Ising model</a>에서 interaction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span>와 external field <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>가 hypotheses를 만족하면, pressure <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">F_N</annotation></semantics></math></span>의 thermodynamic limit이 존재하며, 모든 finite hierarchy depth <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>에 대한 variational value <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Φ</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\Phi_r</annotation></semantics></math></span>의 infimum과 같다.</p>
 <div class="formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>N</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><msub><mi>F</mi><mi>N</mi></msub><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>r</mi><mo>≥</mo><mn>0</mn></mrow></munder><msub><mi mathvariant="normal">Φ</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\lim_{N\to\infty}F_N=\inf_{r\geq 0}\Phi_r</annotation></semantics></math></span></div>
+
+<section id="S2" aria-label="S2 정의">
+<div class="meta"><div><a href="#S2">S2</a>　정의</div><a href="#S1" id="collapse">접기 ↑</a></div>
+<p>diluted even-arity Ising model은 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span>개의 Ising spin <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>∈</mo><mo stretchy="false">{</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><msup><mo stretchy="false">}</mo><mi>N</mi></msup></mrow><annotation encoding="application/x-tex">\sigma\in\{-1,1\}^N</annotation></semantics></math></span>에 대해 다음 Hamiltonian으로 정의되는 model이다.</p>
+<div class="formula"><div class="full"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><msub><mi>H</mi><mi>N</mi></msub><mo stretchy="false">(</mo><mi>σ</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>M</mi><mi>N</mi></msub></munderover><msub><mi>θ</mi><mi>k</mi></msub><mo stretchy="false">(</mo><msub><mi>σ</mi><msub><mi>i</mi><mrow><mn>1</mn><mo separator="true">,</mo><mi>k</mi></mrow></msub></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>σ</mi><msub><mi>i</mi><mrow><mi>p</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub></msub><mo stretchy="false">)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>h</mi><mi>i</mi></msub><msub><mi>σ</mi><mi>i</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+-H_N(\sigma)
+=\sum_{k=1}^{M_N}
+\theta_k(\sigma_{i_{1,k}},\ldots,\sigma_{i_{p,k}})
++\sum_{i=1}^{N}h_i\sigma_i.
+</annotation></semantics></math></span></div><div class="stacked"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><msub><mi>H</mi><mi>N</mi></msub><mo stretchy="false">(</mo><mi>σ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-H_N(\sigma)</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>M</mi><mi>N</mi></msub></munderover><msub><mi>θ</mi><mi>k</mi></msub><mo stretchy="false">(</mo><msub><mi>σ</mi><msub><mi>i</mi><mrow><mn>1</mn><mo separator="true">,</mo><mi>k</mi></mrow></msub></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>σ</mi><msub><mi>i</mi><mrow><mi>p</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">=\sum_{k=1}^{M_N}
+\theta_k(\sigma_{i_{1,k}},\ldots,\sigma_{i_{p,k}})</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>h</mi><mi>i</mi></msub><msub><mi>σ</mi><mi>i</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">+\sum_{i=1}^{N}h_i\sigma_i.</annotation></semantics></math></span></div></div>
+<p>여기서 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>는 짝수인 interaction arity, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">M_N</annotation></semantics></math></span>은 interaction count, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mrow><mi mathvariant="normal">ℓ</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">i_{\ell,k}</annotation></semantics></math></span>는 interaction site index, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\theta_k</annotation></semantics></math></span>는 interaction, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h_i</annotation></semantics></math></span>는 external field이다.</p>
+</section>
 </article>
 </main>
 <script>
+const term=document.querySelector('.term')
+const definition=document.getElementById('S2')
+function expand(open){
+  definition.hidden=!open
+  term.setAttribute('aria-expanded',String(open))
+}
+function closeDefinition(){
+  expand(false)
+  if(location.hash==='#S2')history.replaceState(null,'','#S1')
+  term.focus()
+}
+expand(location.hash==='#S2')
+window.addEventListener('hashchange',()=>expand(location.hash==='#S2'))
+term.onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+  event.preventDefault()
+  if(!definition.hidden)return closeDefinition()
+  expand(true)
+  if(definition.getBoundingClientRect().top>innerHeight-130)definition.scrollIntoView({block:'start'})
+}
+document.getElementById('collapse').onclick=event=>{event.preventDefault();closeDefinition()}
 const controls=document.querySelector('nav')
 controls.hidden=false
 const buttons=controls.querySelectorAll('button')
